@@ -14,25 +14,26 @@ $(function(){
 
     $(".dodaj").click(function(){
 
-        let nazwa = $(this).attr("data-nazwa");
-        let cena = $(this).attr("data-cena");
+        let nazwa = ($(this).attr("data-nazwa"));
+        let cena = Number($(this).attr("data-cena"));
         if($("#" + nazwa).length > 0){
             let ilosc = Number($("#" + nazwa).text());
             $("#" + nazwa).text(ilosc + 1);
         }
         else{
 
-            $("#koszyk").append("<p>" + nazwa + " - " + cena + " zł Ilość: " +"<button class='minus'>-</button> " +"<span id='" + nazwa + "'>1</span> " +"<button class='plus'>+</button>" + "<button class='usun'>Usuń</button></p>"
+            $("#koszyk").append("<p data-cena='" + cena + "'>" + nazwa + " - " + cena + " zł Ilość: " +"<button class='minus'>-</button> " +"<span class='ilosc' id='" + nazwa + "'>1</span> " +"<button class='plus'>+</button>" + "<button class='usun'>Usuń</button></p>"
             );
 
         }
-
+        sumaKoszyka();
     });
 
     $("#koszyk").on("click", ".plus", function(){
 
         let ilosc = Number($(this).prev().text());
         $(this).prev().text(ilosc + 1);
+        sumaKoszyka();
     });
     $("#koszyk").on("click", ".minus", function(){
         let ilosc = Number($(this).next().text());
@@ -42,14 +43,29 @@ $(function(){
         else{
             $(this).next().text(ilosc - 1);
         }
+        sumaKoszyka();
     });
     $("#koszyk").on("click", ".usun", function(){
 
         $(this).parent().remove();
-
+        sumaKoszyka();
     });
-});
+    function sumaKoszyka(){
 
+        let suma = 0;
+        let i = 0;
+    $("#koszyk p").each(function(){
+        
+        let cena = Number($(this).attr("data-cena"));
+        let ilosc = Number($("#koszyk .ilosc").eq(i).text());
+
+        suma += cena * ilosc;
+        i++;
+    });
+
+    $("#suma").text(suma + " zł");
+    };
+});
     </script>
     <style>
       img{
@@ -63,37 +79,38 @@ $(function(){
 </head>
 <body>
     <img src="ashwagandha.jpg">
-    <p>Ashwagandha 49 zł</p>
+    <p data-cena="49"> <span class="ilosc">1</span>Ashwagandha 49 zł</p>
     <button class="dodaj" data-nazwa="Ashwagandha" data-cena="49">Do koszyka</button>
 
     <img src="etui.png">
-    <p>Etui 25 zł</p>
+    <p data-cena="25"> <span class="ilosc">1</span>Etui 25 zł</p>
     <button class="dodaj" data-nazwa="Etui" data-cena="25">Do koszyka</button>
 
     <img src="szalik.png">
-    <p>Szalik 60 zł</p>
+    <p data-cena="67"> <span class="ilosc">1</span>Szalik 67 zł</p>
     <button class="dodaj" data-nazwa="Szalik" data-cena="67">Do koszyka</button>
 
     <img src="marchewka.png">
-    <p>Marchewka 3 zł</p>
+    <p data-cena="3"> <span class="ilosc">1</span>Marchewka 3 zł</p>
     <button class="dodaj" data-nazwa="Marchewka" data-cena="3">Do koszyka</button>
 
     <img src="powerbank.png">
-    <p>Powerbank 80 zł</p>
+    <p data-cena="80"> <span class="ilosc">1</span>Powerbank 80 zł</p>
     <button class="dodaj" data-nazwa="Powerbank" data-cena="80">Do koszyka</button>
 
     <img src="sluchawki.png">
-    <p>Sluchawki 120 zł</p>
+    <p data-cena="120"> <span class="ilosc">1</span>Sluchawki 120 zł</p>
     <button class="dodaj" data-nazwa="Sluchawki" data-cena="120">Do koszyka</button>
 
     <img src="telefon.png">
-    <p>Telefon 1500 zł</p>
+    <p data-cena="1500"> <span class="ilosc">1</span>Telefon 1500 zł</p>
     <button class="dodaj" data-nazwa="Telefon" data-cena="1500">Do koszyka</button>
 
     <img src="toster.png">
-    <p>Toster 100 zł</p>
+    <p data-cena="100"> <span class="ilosc">1</span>Toster 100 zł</p>
     <button class="dodaj" data-nazwa="Toster" data-cena="100">Do koszyka</button>
     <h2>Koszyk</h2>
     <div id="koszyk"></div>
+    <h3>Suma: <span id="suma">0 zł</span></h3>
 </body>
 </html>
