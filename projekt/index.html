@@ -8,10 +8,25 @@
     crossorigin="anonymous">
     </script>
     <script>
-        $(function(){
-          
+        
+$(function(){
 
-        });
+    $(".dodaj").click(function(){
+
+        let nazwa = $(this).attr("data-nazwa");
+        let cena = $(this).attr("data-cena");
+
+        if($("#" + nazwa).length > 0){
+            let ilosc = Number($("#" + nazwa).text());
+            $("#" + nazwa).text(ilosc + 1);
+        }
+        else{
+            $("#koszyk").append("<p>" + nazwa + " - " + cena +" zł Ilość: <span id='" + nazwa + "'></span>1</p>"
+            );
+        }
+    });
+});
+
 
     </script>
     <style>
@@ -25,13 +40,39 @@
     </style>
 </head>
 <body>
-    <img id="ashwagandha" src="ashwagandha.jpg" alt="ashwagandha">
-    <img id="etui" src="etui.png" alt="etui">
-    <img id="lks" src="szalik.png" alt="lks">
-    <img id="marchewka" src="marchewka.png" alt="marchewka">
-    <img id="powerbank" src="powerbank.png" alt="powerbank">
-    <img id="sluchawki" src="sluchawki.png" alt="sluchawki">
-    <img id="telefon" src="telefon.png" alt="telefon">
-    <img id="toster" src="toster.png" alt="toster">
+    <img src="ashwagandha.jpg">
+    <p>Ashwagandha 49 zł</p>
+    <button class="dodaj" data-nazwa="Ashwagandha" data-cena="49">Do koszyka</button>
+
+    <img src="etui.png">
+    <p>Etui 25 zł</p>
+    <button class="dodaj" data-nazwa="Etui" data-cena="25">Do koszyka</button>
+
+    <img src="szalik.png">
+    <p>Szalik 60 zł</p>
+    <button class="dodaj" data-nazwa="Szalik" data-cena="67">Do koszyka</button>
+
+    <img src="marchewka.png">
+    <p>Marchewka 3 zł</p>
+    <button class="dodaj" data-nazwa="Marchewka" data-cena="3">Do koszyka</button>
+
+    <img src="powerbank.png">
+    <p>Powerbank 80 zł</p>
+    <button class="dodaj" data-nazwa="Powerbank" data-cena="80">Do koszyka</button>
+
+    <img src="sluchawki.png">
+    <p>Sluchawki 120 zł</p>
+    <button class="dodaj" data-nazwa="Sluchawki" data-cena="120">Do koszyka</button>
+
+    <img src="telefon.png">
+    <p>Telefon 1500 zł</p>
+    <button class="dodaj" data-nazwa="Telefon" data-cena="1500">Do koszyka</button>
+
+    <img src="toster.png">
+    <p>Toster 100 zł</p>
+    <button class="dodaj" data-nazwa="Toster" data-cena="100">Do koszyka</button>
+
+    <h2>Koszyk</h2>
+    <div id="koszyk"></div>
 </body>
 </html>
