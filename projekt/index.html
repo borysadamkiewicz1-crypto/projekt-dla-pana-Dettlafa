@@ -13,7 +13,7 @@
 $(function(){
 
     $(".dodaj").click(function(){
-        
+
         let nazwa = $(this).attr("data-nazwa");
         let cena = $(this).attr("data-cena");
         if($("#" + nazwa).length > 0){
@@ -22,7 +22,7 @@ $(function(){
         }
         else{
 
-            $("#koszyk").append("<p>" + nazwa + " - " + cena + " zł Ilość: " +"<button class='minus'>-</button> " +"<span id='" + nazwa + "'>1</span> " +"<button class='plus'>+</button></p>"
+            $("#koszyk").append("<p>" + nazwa + " - " + cena + " zł Ilość: " +"<button class='minus'>-</button> " +"<span id='" + nazwa + "'>1</span> " +"<button class='plus'>+</button>" + "<button class='usun'>Usuń</button></p>"
             );
 
         }
@@ -34,7 +34,6 @@ $(function(){
         let ilosc = Number($(this).prev().text());
         $(this).prev().text(ilosc + 1);
     });
-
     $("#koszyk").on("click", ".minus", function(){
         let ilosc = Number($(this).next().text());
         if(ilosc == 1){
@@ -43,6 +42,11 @@ $(function(){
         else{
             $(this).next().text(ilosc - 1);
         }
+    });
+    $("#koszyk").on("click", ".usun", function(){
+
+        $(this).parent().remove();
+
     });
 });
 
