@@ -9,24 +9,42 @@
     </script>
     <script>
         
+
 $(function(){
 
     $(".dodaj").click(function(){
-
+        
         let nazwa = $(this).attr("data-nazwa");
         let cena = $(this).attr("data-cena");
-
         if($("#" + nazwa).length > 0){
             let ilosc = Number($("#" + nazwa).text());
             $("#" + nazwa).text(ilosc + 1);
         }
         else{
-            $("#koszyk").append("<p>" + nazwa + " - " + cena +" zł Ilość: <span id='" + nazwa + "'></span>1</p>"
+
+            $("#koszyk").append("<p>" + nazwa + " - " + cena + " zł Ilość: " +"<button class='minus'>-</button> " +"<span id='" + nazwa + "'>1</span> " +"<button class='plus'>+</button></p>"
             );
+
+        }
+
+    });
+
+    $("#koszyk").on("click", ".plus", function(){
+
+        let ilosc = Number($(this).prev().text());
+        $(this).prev().text(ilosc + 1);
+    });
+
+    $("#koszyk").on("click", ".minus", function(){
+        let ilosc = Number($(this).next().text());
+        if(ilosc == 1){
+            $(this).parent().remove();
+        }
+        else{
+            $(this).next().text(ilosc - 1);
         }
     });
 });
-
 
     </script>
     <style>
@@ -71,7 +89,6 @@ $(function(){
     <img src="toster.png">
     <p>Toster 100 zł</p>
     <button class="dodaj" data-nazwa="Toster" data-cena="100">Do koszyka</button>
-
     <h2>Koszyk</h2>
     <div id="koszyk"></div>
 </body>
