@@ -51,7 +51,7 @@ $(function(){
         $(this).parent().remove();
         sumaKoszyka();
     });
-    $("#suma").text(suma + " zł");
+    
     function sumaKoszyka(){
 
     let suma = 0;
@@ -66,7 +66,14 @@ $(function(){
         produkty += ilosc;
         i++;
     });
-    
+    $("#licznik").text(produkty);
+
+    if(produkty == 0){
+        $("#pusty").text("Koszyk jest pusty");
+    }
+    else{
+        $("#pusty").text("");
+    }
 
     if(rabat == true){
     suma = suma * 0.9;
@@ -138,8 +145,10 @@ $(function(){
     <img src="toster.png">
     <p data-cena="100"> <span class="ilosc">1</span>Toster 100 zł</p>
     <button class="dodaj" data-nazwa="Toster" data-cena="100">Do koszyka</button>
-    <h2>Koszyk</h2>
+    <h2>Koszyk (<span id="licznik">0</span>)</h2>
     <div id="koszyk"></div>
+    <p id="pusty">Koszyk jest pusty</p>
+
     <h3>Suma: <span id="suma">0 zł</span></h3>
 
     <p id="dostawa"></p>
