@@ -56,15 +56,17 @@ $(function(){
 
     let suma = 0;
     let i = 0;
-
+    let produkty = 0;
     $("#koszyk p").each(function(){
-
+        
         let cena = Number($(this).attr("data-cena"));
         let ilosc = Number($("#koszyk .ilosc").eq(i).text());
 
         suma += cena * ilosc;
+        produkty += ilosc;
         i++;
     });
+    
 
     if(rabat == true){
     suma = suma * 0.9;
@@ -133,13 +135,13 @@ $(function(){
     <img src="telefon.png">
     <p data-cena="1500"> <span class="ilosc">1</span>Telefon 1500 zł</p>
     <button class="dodaj" data-nazwa="Telefon" data-cena="1500">Do koszyka</button>
-
     <img src="toster.png">
     <p data-cena="100"> <span class="ilosc">1</span>Toster 100 zł</p>
     <button class="dodaj" data-nazwa="Toster" data-cena="100">Do koszyka</button>
     <h2>Koszyk</h2>
     <div id="koszyk"></div>
     <h3>Suma: <span id="suma">0 zł</span></h3>
+
     <p id="dostawa"></p>
     <input type="text" id="kod" placeholder="Wpisz kod rabatowy">
     <button id="Kod">Zastosuj kod</button>
