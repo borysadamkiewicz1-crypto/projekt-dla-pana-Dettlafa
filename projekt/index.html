@@ -11,6 +11,7 @@
         
 
 $(function(){
+    let rabat = false;
 
     $(".dodaj").click(function(){
 
@@ -50,12 +51,14 @@ $(function(){
         $(this).parent().remove();
         sumaKoszyka();
     });
+    $("#suma").text(suma + " zł");
     function sumaKoszyka(){
 
-        let suma = 0;
-        let i = 0;
+    let suma = 0;
+    let i = 0;
+
     $("#koszyk p").each(function(){
-        
+
         let cena = Number($(this).attr("data-cena"));
         let ilosc = Number($("#koszyk .ilosc").eq(i).text());
 
@@ -63,9 +66,34 @@ $(function(){
         i++;
     });
 
-    $("#suma").text(suma + " zł");
-    };
-});
+    if(rabat == true){
+    suma = suma * 0.9;
+    }
+
+    $("#suma").text(suma.toFixed(2) + " zł");
+
+    if(suma < 200){
+        let brak = 200 - suma;
+        $("#dostawa").text("Do darmowej dostawy brakuje " + brak + " zł");
+    }
+    else{
+        $("#dostawa").text("Darmowa dostawa!");
+        }
+    }
+    $("#Kod").click(function(){
+    let kod = $("#kod").val();
+    if(kod == "SZKOLA10"){
+        rabat = true;
+        $("#komunikat").text("Otrzymujesz 10% rabatu.");
+    }
+    else{
+        rabat = false;
+        $("#komunikat").text("Nieprawidłowy kod rabatowy!");
+    }
+
+    sumaKoszyka();
+    });
+    });
     </script>
     <style>
       img{
@@ -112,5 +140,9 @@ $(function(){
     <h2>Koszyk</h2>
     <div id="koszyk"></div>
     <h3>Suma: <span id="suma">0 zł</span></h3>
+    <p id="dostawa"></p>
+    <input type="text" id="kod" placeholder="Wpisz kod rabatowy">
+    <button id="Kod">Zastosuj kod</button>
+    <p id="komunikat"></p>
 </body>
 </html>
