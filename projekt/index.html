@@ -67,6 +67,7 @@ $(function(){
         i++;
     });
     $("#licznik").text(produkty);
+    $("#zamow").prop("disabled", produkty == 0);
 
     if(produkty == 0){
         $("#pusty").text("Koszyk jest pusty");
@@ -83,7 +84,7 @@ $(function(){
 
     if(suma < 200){
         let brak = 200 - suma;
-        $("#dostawa").text("Do darmowej dostawy brakuje " + brak + " zł");
+        $("#dostawa").text("Do darmowej dostawy brakuje " + brak.toFixed(2) + " zł");
     }
     else{
         $("#dostawa").text("Darmowa dostawa!");
@@ -102,49 +103,118 @@ $(function(){
 
     sumaKoszyka();
     });
+    $("#zamow").click(function(){
+        alert("Zamówienie złożone");
+
+    $("#koszyk").text("");
+    rabat = false;
+    sumaKoszyka();
+    });
     });
     </script>
     <style>
-      img{
-        width: 200px;
-        height: 200px;
-      }
-      *{
-        background-color: lightgray;
-      }
+   
+        body {
+    font-family: Arial;
+    background-color: white;
+    }
+
+h1 {
+    text-align: center;
+}
+
+p {
+    font-size: 16px;
+}
+
+button {
+    background-color: lightblue;
+    padding: 8px;
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: gray;
+}
+
+#koszyk {
+    border: 1px solid black;
+    padding: 10px;
+}
+
+#suma {
+    font-weight: bold;
+}
+img {
+    width: 150px;
+    height: 150px;
+}
+#produkty {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#produkty p {
+    display: block;
+}
+
+#produkty img {
+    width: 150px;
+    height: 150px;
+}
+
+#produkty button {
+    display: block;
+}
+
     </style>
 </head>
 <body>
+    <div id="produkty">
+        <div class="produkt">
     <img src="ashwagandha.jpg">
-    <p data-cena="49"> <span class="ilosc">1</span>Ashwagandha 49 zł</p>
+    <p data-cena="49"> <span class="ilosc"></span>Ashwagandha 49 zł</p>
     <button class="dodaj" data-nazwa="Ashwagandha" data-cena="49">Do koszyka</button>
+        </div>
 
+        <div class="produkt">
     <img src="etui.png">
-    <p data-cena="25"> <span class="ilosc">1</span>Etui 25 zł</p>
+    <p data-cena="25"> <span class="ilosc"></span>Etui 25 zł</p>
     <button class="dodaj" data-nazwa="Etui" data-cena="25">Do koszyka</button>
-
+        </div>
+        <div class="produkt">
     <img src="szalik.png">
-    <p data-cena="67"> <span class="ilosc">1</span>Szalik 67 zł</p>
+    <p data-cena="67"> <span class="ilosc"></span>Szalik 67 zł</p>
     <button class="dodaj" data-nazwa="Szalik" data-cena="67">Do koszyka</button>
-
+        </div>
+        <div class="produkt">
     <img src="marchewka.png">
-    <p data-cena="3"> <span class="ilosc">1</span>Marchewka 3 zł</p>
+    <p data-cena="3"> <span class="ilosc"></span>Marchewka 3 zł</p>
     <button class="dodaj" data-nazwa="Marchewka" data-cena="3">Do koszyka</button>
-
+        </div>
+        <div class="produkt">
     <img src="powerbank.png">
-    <p data-cena="80"> <span class="ilosc">1</span>Powerbank 80 zł</p>
+    <p data-cena="80"> <span class="ilosc"></span>Powerbank 80 zł</p>
     <button class="dodaj" data-nazwa="Powerbank" data-cena="80">Do koszyka</button>
-
+        </div>
+        <div class="produkt">
     <img src="sluchawki.png">
-    <p data-cena="120"> <span class="ilosc">1</span>Sluchawki 120 zł</p>
+    <p data-cena="120"> <span class="ilosc"></span>Sluchawki 120 zł</p>
     <button class="dodaj" data-nazwa="Sluchawki" data-cena="120">Do koszyka</button>
-
+        </div>
+        <div class="produkt">
     <img src="telefon.png">
-    <p data-cena="1500"> <span class="ilosc">1</span>Telefon 1500 zł</p>
+    <p data-cena="1500"> <span class="ilosc"></span>Telefon 1500 zł</p>
     <button class="dodaj" data-nazwa="Telefon" data-cena="1500">Do koszyka</button>
+        </div>
+        <div class="produkt">
     <img src="toster.png">
-    <p data-cena="100"> <span class="ilosc">1</span>Toster 100 zł</p>
+    <p data-cena="100"> <span class="ilosc"></span>Toster 100 zł</p>
     <button class="dodaj" data-nazwa="Toster" data-cena="100">Do koszyka</button>
+        </div>
+    </div>
     <h2>Koszyk (<span id="licznik">0</span>)</h2>
     <div id="koszyk"></div>
     <p id="pusty">Koszyk jest pusty</p>
@@ -155,5 +225,6 @@ $(function(){
     <input type="text" id="kod" placeholder="Wpisz kod rabatowy">
     <button id="Kod">Zastosuj kod</button>
     <p id="komunikat"></p>
+    <button id="zamow" disabled>Zamów</button>
 </body>
 </html>
